@@ -6,6 +6,8 @@
 		<title>Rebate</title>
 		<style>
 html, body, #canvas {
+	overscroll-behavior: none;
+	touch-action: none;
 	margin: 0;
 	padding: 0;
 	border: 0;
@@ -98,6 +100,12 @@ body {
 @keyframes gira { 0%, 20% { transform: rotate(90deg); } 60%, 100% { transform: rotate(0deg); } }
 @media (orientation: portrait) { #gire { display: flex; } }
 		</style>
+				<link rel="manifest" href="manifest.webmanifest">
+		<meta name="theme-color" content="#14243B">
+		<meta name="mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+		<meta name="apple-mobile-web-app-title" content="Rebate">
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
@@ -223,6 +231,25 @@ const engine = new Engine(GODOT_CONFIG);
 		}, displayFailureNotice);
 	}
 }());
+		</script>
+
+		<script>
+		(function () {
+			if (!matchMedia('(pointer: coarse)').matches) return;
+			if (matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone) return;
+			var el = document.documentElement;
+			var pede = el.requestFullscreen || el.webkitRequestFullscreen;
+			if (!pede) return;
+			function vai() {
+				removeEventListener('pointerup', vai, true);
+				try {
+					var r = pede.call(el, { navigationUI: 'hide' });
+					var trava = function () { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); };
+					if (r && r.then) r.then(trava).catch(function () {}); else trava();
+				} catch (e) {}
+			}
+			addEventListener('pointerup', vai, true);
+		})();
 		</script>
 	</body>
 </html>
